@@ -23,10 +23,19 @@ def create_access_token(user_id: int):
 def RegisterUser(username: str, email: str, password: str):
     init_db()
     with Session(engine) as session:
+        if email == "":
+            raise HTTPException(status_code=400, detail="Email cannot be empty")
+        if len(password) < 8:
+            raise HTTPException(status_code=400, detail="Password must be at least 8 characters long")
+
+        if username == "":
+            raise HTTPException(status_code=400, detail="Username cannot be empty")
         # Check if the user already exists
         existing_user = session.exec(select(UserTable).where(UserTable.email == email)).first()
         if existing_user:
             raise HTTPException(status_code=400, detail="Email already registered")
+
+
 
         # Hash the password
         password_hash = bcrypt.hashpw(password.encode('utf-8'), bcrypt.gensalt())

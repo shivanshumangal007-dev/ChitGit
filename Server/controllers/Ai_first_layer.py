@@ -98,7 +98,7 @@ Answer the user question strictly from the repository context.
     try:
         with OpenRouter(api_key=OPENROUTER_API_KEY) as client:
             response = client.chat.send(
-                model="openai/gpt-oss-120b:free",
+                model="nvidia/nemotron-3-ultra-550b-a55b:free",
                 messages=[
                     {
                         "role": "system",
