@@ -98,7 +98,7 @@ Answer the user question strictly from the repository context.
     try:
         with OpenRouter(api_key=OPENROUTER_API_KEY) as client:
             response = client.chat.send(
-                model="nvidia/nemotron-3-ultra-550b-a55b:free",
+                model="nvidia/nemotron-3.5-super-vl:free",
                 messages=[
                     {
                         "role": "system",
