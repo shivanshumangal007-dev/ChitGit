@@ -216,7 +216,12 @@ def upload_repo_on_qdrant(url, task_id):
         print(f"Starting upload for repo at {url}")
         repo_name = normalize_repo_name(url)
         task_status[task_id] = "checking_repo_collection"
-        ensure_repo_chunks_collection()
+        qdrant_available = True
+        try:
+            ensure_repo_chunks_collection()
+        except Exception as e:
+            print(f"Qdrant unavailable; continuing repo upload without indexing: {e}")
+            qdrant_available = False
         task_status[task_id] = "checking_repo"
         chunk_data = create_data_for_embedding(url, task_id)
         task_status[task_id] = "embedding_chunks"
@@ -268,7 +273,18 @@ def upload_repo_on_qdrant(url, task_id):
 
                 )
         task_status[task_id] = "uploading_chunks"        
-        upsert_repo_chunks(points)
+        if qdrant_available:
+            try:
+                upsert_repo_chunks(points)
+            except Exception as e:
+                print(f"Qdrant became unavailable; continuing without repository indexing: {e}")
+                qdrant_available = False
+        if not qdrant_available:
+            task_status[task_id] = {
+                "status": "finished_without_qdrant",
+                "message": "Repository upload completed. Continuing without Qdrant; repository search is unavailable until Qdrant reconnects.",
+            }
+            return {"message": task_status[task_id]["message"]}
         task_status[task_id] = "finished"
         print(f"Upload completed for repo at {url}")
         return {"message": f"Repo at {url} uploaded successfully"}
@@ -314,7 +330,7 @@ def search_in_repo(query, conversation_id, top_k=5):
 
     except Exception as e:
         print(f"Error occurred while searching in repo: {e}")
-        return {"error": str(e)}
+        return []
     
 
 def fetch_all_repos(user_id: int):

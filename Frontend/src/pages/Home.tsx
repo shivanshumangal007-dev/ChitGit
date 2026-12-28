@@ -233,6 +233,7 @@ const Home = () => {
 	const fetchRepos = useRepoStore((state) => state.fetchRepos);
 	const errorInChat = useChatStore((state) => state.errorInChat);
 	const RepoError = useRepoStore((state) => state.repoError);
+	const repoNotice = useRepoStore((state) => state.repoNotice);
 	const repos = useRepoStore((state) => state.repos);
 	const newRepo = useRepoStore((state) => state.newRepo);
 	const currRepo = useRepoStore((state) => state.currRepo);
@@ -304,6 +305,11 @@ const Home = () => {
 						</span>
 					</div>
 					<ul className='space-y-2'>
+						{repoNotice && (
+							<p className='mb-2 rounded-2xl border border-cyan-500/20 bg-cyan-500/10 px-3 py-2 text-sm text-cyan-100'>
+								{repoNotice}
+							</p>
+						)}
 						{RepoError && (
 							<p className='mb-2 rounded-2xl border border-red-500/20 bg-red-500/10 px-3 py-2 text-sm text-red-200'>
 								{RepoError}

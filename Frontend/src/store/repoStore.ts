@@ -25,6 +25,7 @@ interface RepoState {
 	newRepo: boolean | null;
 	conversationID: number | null;
 	repoError: string | null;
+	repoNotice: string | null;
 	fetchRepos: () => Promise<void>;
 	RepoClickHandler: (repoName: string, conversationId: number) => void;
 	newRepoClickHandler: () => void;
@@ -43,6 +44,7 @@ const useRepoStore = create<RepoState>((set, get) => ({
 	newRepo: false,
 	conversationID: null,
 	repoError: null,
+	repoNotice: null,
 	fetchRepos: async () => {
 		set({ repoError: null });
 		try {
@@ -66,48 +68,48 @@ const useRepoStore = create<RepoState>((set, get) => ({
 	setConversation: (conversationId) => set({ conversationID: conversationId }),
 	setRepoError: (errorMessage) => set({ repoError: errorMessage }),
 	RepoUplaodingHandler: async (repoURL: string) => {
-		set({ isRepoUploading: true });
+		set({ isRepoUploading: true, repoError: null, repoNotice: null });
 		try {
 			const jobID = await uploadRepoAPI(repoURL).then((res) => res.job_id);
-			//calling APi for checking status of the job every 2 seconds
+			set({ UploadingStatus: "queued" });
 			const checkStatus = async () => {
 				try {
-					const inter = setInterval(async () => {
-						const res = await Api.get(`/job/${jobID}`);
-						console.log("Job status response:", res.data);
-						set({ UploadingStatus: res.data?.status || null });
-						if (res.data?.status === "finished") {
-							clearInterval(inter);
-							set({ isRepoUploading: false, repoError: null });
-							await createConversation(repoURL).catch((error) => {
-								console.error(
-									"Error creating conversation after upload:",
-									error,
-								);
-							});
-							get()
-								.fetchRepos()
-								.catch((error) => {
-									console.error("Error fetching repos after upload:", error);
-								});
+					const res = await Api.get(`/job/${jobID}`);
+					const { status, message } = res.data as { status: string; message?: string };
+					set({ UploadingStatus: status });
+					if (status === "finished" || status === "finished_without_qdrant") {
+						set({
+							isRepoUploading: false,
+							repoError: null,
+							repoNotice:
+								status === "finished_without_qdrant"
+									? message || "Continuing without Qdrant. Repository search will be unavailable until Qdrant reconnects."
+									: null,
+						});
+						try {
+							await createConversation(repoURL);
+						} catch (error) {
+							console.error("Error creating conversation after upload:", error);
 						}
-						if (res.data?.status === "failed") {
-							clearInterval(inter);
-							set({
-								isRepoUploading: false,
-								repoError: "Failed to upload repository. Please try again.",
-							});
-						}
-					}, 2000);
-				} catch {
+						await get().fetchRepos();
+						return;
+					}
+					if (status === "failed") {
+						set({
+							isRepoUploading: false,
+							repoError: "Failed to upload repository. Please try again.",
+						});
+						return;
+					}
+					setTimeout(checkStatus, 2000);
+				} catch (error) {
 					set({
 						isRepoUploading: false,
-						repoError: "Failed to upload repository. Please try again.",
+						repoError: getApiErrorMessage(error, "Failed to check repository upload status."),
 					});
 				}
 			};
-			checkStatus();
-            set({ UploadingStatus: null });
+			void checkStatus();
 		} catch (error) {
 			set({
 				isRepoUploading: false,

@@ -36,7 +36,10 @@ def prepare_qdrant_indexes():
         init_db()
     except Exception as exc:
         print(f"Database initialization skipped during startup: {exc}")
-    ensure_repo_chunks_collection()
+    try:
+        ensure_repo_chunks_collection()
+    except Exception as exc:
+        print(f"Qdrant unavailable during startup; continuing without repository search: {exc}")
 
 
 # client.delete_collection(collection_name="repo_chunks")
@@ -128,8 +131,11 @@ def get_all_repos(user_id: int = Depends(get_current_user)):
 @app.get('/job/{job_id}')
 def job_status(job_id:str):
 
-    status = get_task_status(job_id)
-    return {"job_id": job_id, "status": status, "completed": status == "finished"}
+    task = get_task_status(job_id)
+    if isinstance(task, dict):
+        status = task.get("status", "queued")
+        return {"job_id": job_id, "status": status, "completed": status.startswith("finished"), "message": task.get("message")}
+    return {"job_id": job_id, "status": task, "completed": task == "finished"}
 
 ### CHAT ROUTES ###
 @app.get('/chat/{conversation_id}')
