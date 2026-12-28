@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { RegisterAPI } from "../api/ApiHandler";
+import { getApiErrorMessage } from "../api/errorMessage";
 
 const Register = () => {
 	const [email, setEmail] = useState("");
@@ -17,7 +18,7 @@ const Register = () => {
 			navigate("/login");
 		} catch (error) {
 			console.error("Error during registration:", error);
-			setError("Registration failed. Please check your details and try again.");
+			setError(getApiErrorMessage(error, "Registration failed. Please check your details and try again."));
 		} finally {
 			setIsLoading(false);
 		}

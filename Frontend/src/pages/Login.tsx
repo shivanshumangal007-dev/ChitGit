@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { LoginAPI } from "../api/ApiHandler";
+import { getApiErrorMessage } from "../api/errorMessage";
 const Login = () => {
 	const [email, setEmail] = useState("");
 	const [password, setPassword] = useState("");
@@ -15,7 +16,7 @@ const Login = () => {
 			navigate("/");
 		} catch (error) {
 			console.error("Error during login:", error);
-			setError("Login failed. Please check your credentials and try again.");
+			setError(getApiErrorMessage(error, "Login failed. Please check your credentials and try again."));
 		} finally {
 			setIsLoading(false);
 		}

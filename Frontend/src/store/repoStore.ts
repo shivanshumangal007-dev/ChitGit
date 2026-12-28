@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import { fetchReposAPI, uploadRepoAPI } from "../api/ApiHandler";
 import Api from "../api/Api";
+import { getApiErrorMessage } from "../api/errorMessage";
 
 const createConversation = async (repoUrl: string) => {
 	try {
@@ -49,7 +50,7 @@ const useRepoStore = create<RepoState>((set, get) => ({
 			set({ repos: Array.isArray(res) ? res : [] });
 		} catch (error) {
 			console.error("Error fetching repositories:", error);
-			set({ repos: [], repoError: "Unable to load repositories right now." });
+			set({ repos: [], repoError: getApiErrorMessage(error, "Unable to load repositories right now.") });
 		}
 	},
 	RepoClickHandler: (repoName, conversationId) => {
@@ -107,10 +108,10 @@ const useRepoStore = create<RepoState>((set, get) => ({
 			};
 			checkStatus();
             set({ UploadingStatus: null });
-		} catch {
+		} catch (error) {
 			set({
 				isRepoUploading: false,
-				repoError: "Failed to upload repository. Please try again.",
+				repoError: getApiErrorMessage(error, "Failed to upload repository. Please try again."),
 			});
 		}
 	},

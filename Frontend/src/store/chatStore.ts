@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import { fetchMessagesAPI, postMessageAPI } from "../api/ApiHandler";
+import { getApiErrorMessage } from "../api/errorMessage";
 
 interface Message {
 	id: string;
@@ -48,8 +49,8 @@ const useChatStore = create<conversationState>((set) => ({
 		try {
 			console.log("Posting message to conversation ID:", conversation_id);
             response = await postMessageAPI(userMessage, conversation_id);
-		} catch {
-            set({ errorInChat: "Failed to send message. Please try again." });
+		} catch (error) {
+			set({ errorInChat: getApiErrorMessage(error, "Failed to send message. Please try again.") });
             set({ isLoading: false });
             return;
         }
@@ -81,8 +82,8 @@ const useChatStore = create<conversationState>((set) => ({
 			}));
 			set({ messages: fetchedMessages, errorInChat: null });
 			set({ isLoading: false });
-		} catch {
-			set({ errorInChat: "Unable to load messages right now." });
+		} catch (error) {
+			set({ errorInChat: getApiErrorMessage(error, "Unable to load messages right now.") });
 			set({ isLoading: false });
 		}
 	},
