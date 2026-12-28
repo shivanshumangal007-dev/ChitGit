@@ -40,7 +40,7 @@ from config.config import OPENROUTER_API_KEY
 def get_query_enhanced(query: str):
     with OpenRouter(api_key=OPENROUTER_API_KEY) as client:
         response = client.chat.send(
-            model="qwen/qwen3.8-27b:free",
+            model="nvidia/nemotron-3.5-lightning:free",
             messages=[
                 {
                     "role": "user",
