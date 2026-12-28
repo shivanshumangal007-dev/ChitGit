@@ -40,7 +40,7 @@ from config.config import OPENROUTER_API_KEY
 def get_query_enhanced(query: str):
     with OpenRouter(api_key=OPENROUTER_API_KEY) as client:
         response = client.chat.send(
-            model="cohere/north-mini-code:free",
+            model="qwen/qwen3.8-27b:free",
             messages=[
                 {
                     "role": "user",
