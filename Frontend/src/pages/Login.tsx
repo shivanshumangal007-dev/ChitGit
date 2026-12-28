@@ -13,7 +13,7 @@ const Login = () => {
 		try {
 			const response = await LoginAPI(email, password);
 			localStorage.setItem("token", response.access_token);
-			navigate("/");
+			navigate("/app");
 		} catch (error) {
 			console.error("Error during login:", error);
 			setError(getApiErrorMessage(error, "Login failed. Please check your credentials and try again."));

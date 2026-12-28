@@ -1,1 +1,71 @@
 @import "tailwindcss";
+
+@keyframes fade-down {
+	from {
+		opacity: 0;
+		transform: translateY(-12px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@keyframes hero-rise {
+	from {
+		opacity: 0;
+		transform: translateY(22px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.animate-fade-down {
+	animation: fade-down 650ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.hero-enter {
+	animation: hero-rise 760ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.hero-delay-1 { animation-delay: 100ms; }
+.hero-delay-2 { animation-delay: 190ms; }
+.hero-delay-3 { animation-delay: 300ms; }
+.hero-delay-4 { animation-delay: 410ms; }
+.hero-delay-5 { animation-delay: 540ms; }
+
+.reveal {
+	opacity: 0;
+	transform: translateY(26px) scale(0.99);
+	transition:
+		opacity 650ms cubic-bezier(0.2, 0.7, 0.2, 1),
+		transform 650ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.reveal.is-visible {
+	opacity: 1;
+	transform: translateY(0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		scroll-behavior: auto !important;
+		transition-duration: 0.01ms !important;
+	}
+
+	.reveal {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+
+html {
+	scroll-behavior: smooth;
+}
