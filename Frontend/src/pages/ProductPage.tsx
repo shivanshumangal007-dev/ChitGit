@@ -197,35 +197,14 @@ const ProductPage = () => (
 
 				<div className='hero-enter hero-delay-5 relative z-10 mt-16 w-full max-w-[1220px] sm:mt-20 lg:mt-24'>
 					<div className='relative rounded-[26px] border border-[#383838] bg-[#202020] p-2.5 shadow-[0_35px_100px_-45px_rgba(100,80,180,0.32)] sm:rounded-[34px] sm:p-3'>
-						<div className='relative flex aspect-[1.75] min-h-[300px] flex-col items-center justify-center overflow-hidden rounded-[19px] border border-dashed border-[#48434f] bg-[radial-gradient(ellipse_at_50%_45%,#202020_0%,#171717_54%,#121212_100%)] sm:rounded-[26px] sm:min-h-[440px]'>
-							<div
-								className='absolute inset-0 opacity-30'
-								style={{
-									backgroundImage: "radial-gradient(#716a7c 0.65px, transparent 0.65px)",
-									backgroundSize: "20px 20px",
-								}}
+						<div className='overflow-hidden rounded-[19px] bg-[#0C1310] sm:rounded-[26px]'>
+							<img
+								src='/chitgit-banner.svg'
+								alt='How ChitGit indexes a GitHub repository and answers questions about it'
+								width={1600}
+								height={940}
+								className='block h-auto w-full'
 							/>
-							<div className='relative flex flex-col items-center px-5 text-center'>
-								<div className='mb-4 flex h-14 w-14 items-center justify-center rounded-[18px] border border-white/10 bg-white/[0.06] text-[#a993ff] shadow-[0_8px_30px_rgba(0,0,0,0.25)]'>
-									<UploadCloud
-										className='h-6 w-6'
-										strokeWidth={1.6}
-									/>
-								</div>
-								<p className='text-sm font-semibold text-[#dedbe5]'>
-									Your product image goes here
-								</p>
-								<p className='mt-1.5 max-w-[260px] text-xs leading-5 text-[#87818f]'>
-									A screenshot or product visual can be added to this space later.
-								</p>
-							</div>
-							<div className='absolute bottom-4 left-4 flex items-center gap-2 rounded-full border border-white/10 bg-[#252525]/85 px-3 py-1.5 text-[10px] font-medium text-[#b8b2bf] shadow-sm backdrop-blur sm:bottom-5 sm:left-5 sm:text-[11px]'>
-								<span className='h-1.5 w-1.5 rounded-full bg-emerald-400' /> Repository
-								ready
-							</div>
-							<div className='absolute right-4 top-4 rounded-full border border-white/10 bg-[#252525]/85 px-3 py-1.5 text-[10px] font-semibold text-[#c4b6ff] shadow-sm backdrop-blur sm:right-5 sm:top-5 sm:text-[11px]'>
-								AI-powered code chat
-							</div>
 						</div>
 					</div>
 				</div>
@@ -366,7 +345,11 @@ const ProductPage = () => (
 					className='flex items-center gap-2 font-semibold text-[#ddd9e5]'
 				>
 					<span className='flex h-7 w-7 items-center justify-center rounded-lg text-white'>
-						<img src="/icon.svg" alt="ChitGit Icon" className="h-10 w-10" />
+						<img
+							src='/icon.svg'
+							alt='ChitGit Icon'
+							className='h-10 w-10'
+						/>
 					</span>
 					chitgit<span className='text-[#a993ff]'>.</span>
 				</Link>
