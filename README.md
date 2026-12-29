@@ -1,106 +1,60 @@
+<div align="center">
+
 # ChitGit
 
-ChitGit is a full-stack repository chat assistant: upload a GitHub repo, index its code, and ask questions against it in a conversational UI.
+### Your codebase, finally in focus.
 
-## Highlights
+Bring a GitHub repository into ChitGit, ask questions in plain English, and get answers grounded in the project’s code.
 
-- GitHub authentication with Clerk.
-- Repository ingestion and background upload jobs (workers + RQ).
-- Semantic search over repository chunks using Qdrant and sentence-transformers.
-- Chat responses grounded in the uploaded repository content.
-- Separate React/Vite client and FastAPI Python server.
+[Explore local setup](LOCAL_SETUP.md) · [See how it works](#how-it-works) · [Browse the stack](#built-with)
 
-## Tech Stack
+<br />
 
-- Client: React, TypeScript, Vite, (Tailwind CSS present in parts), Clerk, Axios.
-- Server: FastAPI, Pydantic/SQLModel, Qdrant, Sentence Transformers, Uvicorn, RQ workers.
-  -- Local services: Redis, optional Qdrant.
+</div>
 
-## Repository Layout
+![ChitGit repository indexing and code chat overview](Frontend/public/chitgit-banner.svg)
 
-```
-Frontend/        React + Vite client application
-Server/          FastAPI backend, controllers, workers
-render.yaml          Render deployment manifest
-Procfile             Procfile for workers/processes
-```
+<br />
 
-Notable server folders/files:
+## Get to know a codebase faster
 
-- `Server/controllers/` – request handlers and controller logic
-- `Server/Model.py`, `Server/pydanticModels.py` – data models
-- `Server/qdrant.py` – Qdrant integration
-- `Server/upload_worker.py` – background upload worker
+New project, unfamiliar architecture, or a feature buried somewhere in the repo? ChitGit turns a GitHub repository into a searchable workspace where you can explore the code through conversation.
 
-## Notable frontend files
+### Ask better questions of your code
 
-- `Frontend/src/` – React source
-- `Frontend/src/api/` – API client wrappers
-- `Frontend/src/Components/RepoUploadUI.tsx` – repo upload UI
+|  |  |
+| --- | --- |
+| **Understand the flow**<br />Ask how a route, feature, or service works and get an explanation based on repository context. | **Find the right files**<br />Semantic search helps surface relevant code even when you do not know the exact filename or symbol. |
+| **Keep projects organized**<br />Create a separate conversation space for each repository and return to it when you need a refresher. | **Stay grounded**<br />Answers use the indexed project context, helping you connect explanations back to the code you already have. |
 
-## Prerequisites
+## How it works
 
-- Node.js 20 or newer
-- pnpm (or npm/yarn if you prefer)
-- Python 3.11 or newer
+1. **Connect a repository** — paste a GitHub repository URL into your workspace.
+2. **Prepare the code** — ChitGit reads useful files, skips common generated and binary files, and splits code into searchable chunks.
+3. **Ask away** — semantic retrieval finds relevant project context and an AI model uses it to answer your question.
 
-## Environment setup
+## Built with
 
-Create environment files as needed.
+- **Frontend:** React, TypeScript, Vite, Tailwind CSS, Zustand
+- **API:** FastAPI and Pydantic
+- **Repository access:** PyGithub
+- **Code search:** FastEmbed embeddings and Qdrant vector search
+- **AI responses:** OpenRouter
+- **Persistence and auth:** SQLModel, SQLAlchemy, and JWT
 
-Server example:
+Qdrant is optional at runtime. If it is unavailable, the API can continue without repository indexing or search and reports that state to the frontend.
 
-```bash
-cp Server/.env.example Server/.env
-# edit Server/.env with your values
+## Project map
+
+```text
+Frontend/   Product page, authenticated workspace, and API client
+Server/     FastAPI routes, authentication, repository ingestion, and chat
 ```
 
-Frontend: if `Frontend/.env` is required, copy from any example present in that folder.
+## Run it locally
 
-## Run locally
-
-1. Ensure required local services are running (for example, Redis):
-
-macOS example (Homebrew):
-
-```bash
-brew install redis
-brew services start redis
-```
-
-Or start Redis using your preferred method or system service manager.
-
-2. Run the server:
-
-```bash
-cd Server
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-uvicorn main:app --reload --port 8000
-```
-
-3. Run the frontend:
-
-```bash
-cd Frontend
-pnpm install
-pnpm dev
-```
-
-The frontend expects the API at `http://localhost:8000` by default; update the client config if needed.
-
-## Validation
-
-- Frontend: `pnpm lint` and `pnpm build` inside `Frontend/` (if configured in `package.json`).
-- Server: basic checks like `python -m compileall Server` and running unit tests if present.
-
-## Changes from previous README
-
-- `Client/` was renamed/replaced by `Frontend/` in this repo layout.
-- Fixed server dependency file to `requirements.txt` (was previously referenced incorrectly).
-- Added pointers to controllers and worker files under `Server/`.
+Want to try ChitGit on your machine? Follow the [local setup guide](LOCAL_SETUP.md) for prerequisites, environment variables, and launch commands.
 
 ## License
 
-This project is licensed under the MIT License. See [LICENSE](LICENSE).
+ChitGit is available under the [MIT License](LICENSE).
